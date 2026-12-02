@@ -1,0 +1,34 @@
+# --- Entornos virtuales y Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# --- MLflow (base de datos y artefactos/modelos pesados) ---
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+mlflow.db-journal
+mlruns/
+mlartifacts/
+
+# --- Dataset pesado (GitHub rechaza archivos > 100 MB) ---
+recursos/creditcard.csv
+
+# --- Notebooks y archivos temporales ---
+.ipynb_checkpoints/
+*.tmp
+*.log
+
+# --- Entorno local / IDE / Windows ---
+.env
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
