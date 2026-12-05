@@ -1,6 +1,6 @@
 # Proyecto de clasificación binaria desbalanceada
 
-Proyecto para realizar análisis exploratorio, entrenar y comparar clasificadores binarios sobre datos desbalanceados. El pipeline registra parámetros, métricas, artefactos y modelos en MLflow.
+Proyecto de análisis exploratorio, entrenamiento y comparación de clasificadores binarios sobre datos desbalanceados. El pipeline usa una partición cronológica 55/15/30, ajusta el umbral por F1 en validación y registra corridas y artefactos en MLflow.
 
 ## Estructura del proyecto
 
@@ -22,8 +22,10 @@ Proyecto para realizar análisis exploratorio, entrenar y comparar clasificadore
 └── salida_modelos/
     ├── 01_knn_error_vs_k.png
     ├── 02_comparativa_algoritmos.png
-    ├── 03_matriz_confusion_ganador.png
+    ├── 03_curva_pr_ganador.png
+    ├── 04_matriz_confusion_ganador_test.png
     ├── comparativa_modelos.csv
+    ├── umbrales_ganador_validacion.csv
     └── reporte_modelos.md
 ```
 
@@ -79,7 +81,8 @@ Abrir: <http://127.0.0.1:5000>
 
 ## Salidas generadas
 
-- `salida_eda/reporte_eda.md`: análisis descriptivo, desbalanceo, temporalidad, outliers y correlaciones, acompañado de cinco gráficos PNG.
-- `salida_modelos/comparativa_modelos.csv`: métricas y configuraciones de todas las corridas.
-- `salida_modelos/reporte_modelos.md`: [reporte comparativo de resultados](salida_modelos/reporte_modelos.md), con métricas y matriz de confusión del ganador.
-- `salida_modelos/`: hasta tres gráficos PNG de kNN, comparación de algoritmos y matriz de confusión; el experimento `clasificacion_creditcard` y sus artefactos quedan registrados en MLflow.
+- `salida_eda/reporte_eda.md`: reporte de EDA y cinco gráficos PNG.
+- `salida_modelos/comparativa_modelos.csv`: comparación de las corridas y sus métricas.
+- `salida_modelos/umbrales_ganador_validacion.csv`: trade-off de umbrales del ganador en validación.
+- `salida_modelos/reporte_modelos.md`: [reporte de resultados](salida_modelos/reporte_modelos.md), incluido el ganador y la evaluación final en test.
+- `salida_modelos/`: gráficos de kNN, comparación de algoritmos, curva precision-recall y matriz de confusión.
